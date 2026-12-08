@@ -1,0 +1,4 @@
+mpi-node1 slots=2
+mpi-node2 slots=2
+mpi-node3 slots=2
+mpi-node4 slots=2
