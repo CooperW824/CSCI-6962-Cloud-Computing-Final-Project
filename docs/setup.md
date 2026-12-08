@@ -93,8 +93,9 @@
         sudo usermod -aG docker $USER
 
 1. Clone the GitHub repository onto the VM:
+    1. First, cd into the `/mnt/hgfs/<shared-folder-name>` folder and then clone the repository there so that each of the VMs will have access to it
     
-        git clone --recursive https://github.com/CooperW824/CSCI-6962-Cloud-Computing-Final-Project.git
+            git clone --recursive https://github.com/CooperW824/CSCI-6962-Cloud-Computing-Final-Project.git
 
 1. Add all of the other nodes to the `/etc/hosts/` file. (Yes we have not setup the other nodes yet, we will do that in a bit.)
     
@@ -127,7 +128,7 @@
 
     4. Verify that the node is now accessible from its IP address: `ssh <username>@<node ip address>`
 
-1. SSH into the first node. This will be our controller node for both MPI and docker swarm. We need to distribute a passwordless SSH key so that MPI can access each of the nodes.
+1. With all of the VMs spun up, SSH into the first node. This will be our controller node for both MPI and docker swarm. We need to distribute a passwordless SSH key so that MPI can access each of the nodes.
     1. `ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519`
     
             ssh-copy-id <username>@mpi-node1
@@ -135,7 +136,5 @@
             ssh-copy-id <username>@mpi-node3
             ssh-copy-id <username>@mpi-node4
 
-1. Now you should be able to build the project:
-    1. SSH into node 1, cd
-1. Then you can run with MPI.
-1. Or run with Docker Swarm
+1. To run the project using purely MPI follow the instructions for compiling and running the MPI project in [Virtualized MPI Instructions](virtualized-mpi-instructions.md)
+1. To run the project with MPI and Docker Swarm follow the instructions in [Docker Swarm MPI Instructions](docker-swarm-mpi-instructions.md)
