@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  mpi-master:
+    image: cooperw0824/swarm-mpi-runner:latest
+    networks:
+      - mpi-net
+    volumes:
+      - mpi-shared:/workspace
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+
+  mpi-worker:
+    image: cooperw0824/swarm-mpi-runner:latest
+    networks:
+      - mpi-net
+    volumes:
+      - mpi-shared:/workspace
+    deploy:
+      mode: global  # Runs 1 worker per Swarm node (or use replicas: N)
+      endpoint_mode: dnsrr
+
+networks:
+  mpi-net:
+    driver: overlay
+    attachable: true
+
+volumes:
+  mpi-shared:
+    # For multi-host VMs, configure an NFS volume driver here 
+    # so all nodes see the same compiled binary.
