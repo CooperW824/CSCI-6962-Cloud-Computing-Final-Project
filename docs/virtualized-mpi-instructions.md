@@ -5,7 +5,7 @@ These instructions guide you through building and running the LU decomposition c
 ## Building the Application
 
 1. `cd` into the the directory containing the MPI code:
-    1. `cd /mnt/hgfs/CSCI-6962-Cloud-Computing-Final-Project/PCP-2026-Final-Project`
+    1. `cd /mnt/hgfs/mpi-shared-filesystem/CSCI-6962-Cloud-Computing-Final-Project/PCP-2026-Final-Project`
 1. Run make to build the executable and matrix generator
     
         make build && make 

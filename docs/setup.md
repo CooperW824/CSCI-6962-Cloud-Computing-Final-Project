@@ -31,7 +31,7 @@
 
 1. From VMWare setup a shared-folder, this will act as our shared filesystem for our MPI nodes.
     1. Shutdown the VM `sudo shutdown now`
-    1. **[SCREENSHOT NEEDED]** Create a shared folder for the VM
+    1. **[SCREENSHOT NEEDED]** Create a shared folder for the VM, **[Important]** it can point to any folder on your host OS, but it should be named `mpi-shared-filesystem`
     1. Start the VM
     1. Ssh into the VM: `ssh <username>@10.0.50.11`
     1. On the guest, Make the shared folder mount point: `sudo mkdir /mnt/hgfs`
@@ -93,7 +93,7 @@
         sudo usermod -aG docker $USER
 
 1. Clone the GitHub repository onto the VM:
-    1. First, cd into the `/mnt/hgfs/<shared-folder-name>` folder and then clone the repository there so that each of the VMs will have access to it
+    1. First, cd into the `/mnt/hgfs/mpi-shared-filesystem` folder and then clone the repository there so that each of the VMs will have access to it
     
             git clone --recursive https://github.com/CooperW824/CSCI-6962-Cloud-Computing-Final-Project.git
 
