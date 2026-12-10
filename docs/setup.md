@@ -12,11 +12,11 @@
     1. Configure the VM to use the Ubuntu Server image downloaded in step 1.
     1. Allocate enough disk space (20GB should be enough)
     1. Allocate 3 vCPUs (1 for OS, 2 for MPI) and 2-6 GB of RAM for each VM. 
-    1. **[SCREEENSHOT NEEDED]** In the hardware config make sure that the VM has both the NAT network interface, and the host-only network you created in step 2.
+    1. In the hardware config make sure that the VM has both the NAT network interface, and the host-only network you created in step 2.
 1. Work through the Ubuntu Server Setup Process
     1. Select your language, keyboard layout, 
-    1. **[SCREENSHOT NEEDED]** There should be two network interface cards identified, one should be autoconfigured to connect to the internet. **DO NOT MODIFY THAT ONE**. 
-    1. The network interface that could not be autoconfigured needs to be configured by you. **[SCREENSHOT NEEDED]** This should be configured for `Manual` DHCP resolution with the subnet set to `10.0.50.0\24` and the IP Address: `10.0.50.11`. The other fields can be left blank.
+    1. There should be two network interface cards identified, one should be autoconfigured to connect to the internet. **DO NOT MODIFY THAT ONE**. 
+    1. The network interface that could not be autoconfigured needs to be configured by you. This should be configured for `Manual` DHCP resolution with the subnet set to `10.0.50.0\24` and the IP Address: `10.0.50.11`. The other fields can be left blank.
 1.  Finish the setup by setting up your user credentials, the hostname for the node should be **mpi-node1** and selecting `[Continue]` for the rest of the prompts.
 1. Install and Setup SSH:
     
@@ -31,7 +31,7 @@
 
 1. From VMWare setup a shared-folder, this will act as our shared filesystem for our MPI nodes.
     1. Shutdown the VM `sudo shutdown now`
-    1. **[SCREENSHOT NEEDED]** Create a shared folder for the VM, **[Important]** it can point to any folder on your host OS, but it should be named `mpi-shared-filesystem`
+    1. Create a shared folder for the VM, **[Important]** it can point to any folder on your host OS, but it should be named `mpi-shared-filesystem`
     1. Start the VM
     1. Ssh into the VM: `ssh <username>@10.0.50.11`
     1. On the guest, Make the shared folder mount point: `sudo mkdir /mnt/hgfs`
